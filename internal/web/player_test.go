@@ -205,3 +205,37 @@ func TestPlayerJSRules(t *testing.T) {
 		}
 	}
 }
+
+// TestPlayerTitleFollowsPlayback: the player rewrites
+// document.title while a book plays (data-ts-msg-title-playing/-paused from the layout,
+// the server's words): the marker changes with the
+// play state and the page's own title is never lost.
+func TestPlayerTitleFollowsPlayback(t *testing.T) {
+	for name, want := range map[string]string{
+		"player.js": "function drawTitle",
+	} {
+		js, err := os.ReadFile("static/js/" + name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, needle := range []string{want, `msg("titlePlaying")`, `msg("titlePaused")`, "drawTitle();"} {
+			if !strings.Contains(string(js), needle) {
+				t.Errorf("%s lacks %s", name, needle)
+			}
+		}
+	}
+	// The words come from the server, through the same attrs the slot renders.
+	rec, body := getPage(t, "/", nil)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status %d", rec.Code)
+	}
+	for _, name := range []string{"data-ts-msg-title-playing", "data-ts-msg-title-paused"} {
+		if !strings.Contains(body, name+`="`) {
+			t.Errorf("#player lacks %s", name)
+		}
+	}
+	// player.js must keep the aria labels it owns (playPrefix/pausePrefix) unchanged too.
+	if strings.Contains(body, `data-ts-msg-play-prefix=""`) {
+		t.Error("play prefix message is empty")
+	}
+}
