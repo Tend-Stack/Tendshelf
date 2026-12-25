@@ -221,6 +221,8 @@ const (
 	msgPlayerOpen     = "Open {title}, {chapter}"
 	msgOpenBook       = "Open {title}"
 	msgMinLeft        = "{m} min left"
+	msgTitlePlaying   = "\u25b6" // the tab title while a book plays; TitlePaused while it does not
+	msgTitlePaused    = "\u2022"
 	msgPlayPrefix     = "Play"
 	msgPausePrefix    = "Pause"
 	msgBackSeconds    = "Back {n} seconds"
@@ -377,6 +379,7 @@ const (
 func playerMsgs() components.PlayerMsgs {
 	return components.PlayerMsgs{
 		Open: msgPlayerOpen, OpenBook: msgOpenBook, MinLeft: msgMinLeft, PlayPrefix: msgPlayPrefix, PausePrefix: msgPausePrefix,
+		TitlePlaying: msgTitlePlaying, TitlePaused: msgTitlePaused,
 		BackSeconds: msgBackSeconds, ForwardSeconds: msgForwardSeconds, ChapterLeft: msgChapterLeft,
 		Rewound: msgRewound, CompatWait: msgCompatWait, CompatFailed: msgCompatFailed, NativeFailed: msgNativeFailed, NativeBackground: msgNativeBackground,
 		NativeGone: msgNativeGone, NativeSignedOut: msgNativeSignedOut, NativeBusy: msgNativeBusy, NativeOtherServer: msgNativeOtherServer,
