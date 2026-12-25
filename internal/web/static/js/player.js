@@ -965,6 +965,17 @@ function showLogoTile(tile, wanted) {
 }
 
 // Writes name, chapter, labels and progress into the bar. force also updates the Media Session.
+// The tab title follows the player (EchoMash's now-playing pattern): the page's own
+// title is kept once, then render shows the book with a play state marker. htmx
+// navigation swaps the whole page and the server renders its own <title> again, so
+// no restore is needed on swap; stop() puts the page title back.
+let pageTitle = ""; // the <title> text before the player first changed it
+function drawTitle() {
+  if (!book) return;
+  if (!pageTitle) pageTitle = document.title;
+  const mark = isPaused() ? msg("titlePaused") : msg("titlePlaying");
+  document.title = mark + " " + book.title + " \u00b7 Tendshelf";
+}
 function render(force) {
   if (!book) return;
   lastRenderAt = perfNow();
@@ -1012,6 +1023,7 @@ function render(force) {
   for (const badge of slot.querySelectorAll("[data-ts-live]")) badge.hidden = book.kind !== RADIO;
   const fraction = book.durationMs ? clamp(position / book.durationMs, 0, 1).toFixed(4) : "0";
   controls["mini-progress"].style.setProperty("--ts-progress", fraction);
+  drawTitle();
   if (force) updateMediaSession();
 }
 
