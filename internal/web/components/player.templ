@@ -27,6 +27,8 @@ type PlayerMsgs struct {
 	EyesFreeJS, EyesFreeCSS string
 
 	Open, PlayPrefix, PausePrefix, BackSeconds, ForwardSeconds, ChapterLeft string
+	// TitlePlaying and TitlePaused prefix the tab title while a book plays (\u25b6 / \u2022).
+	TitlePlaying, TitlePaused string
 	Rewound, CompatWait, CompatFailed, SignedOut, SignIn                    string
 	ContinueAsk, OtherDevice, ContinueThere, StayHere                       string
 	KeysTitle, KeysPlay, KeysSkip, KeysSearch, KeysLibrary, KeysHome        string
@@ -102,6 +104,8 @@ func (m PlayerMsgs) attrs() templ.Attributes {
 		"data-ts-msg-min-left":        m.MinLeft,
 		"data-ts-msg-play-prefix":     m.PlayPrefix,
 		"data-ts-msg-pause-prefix":    m.PausePrefix,
+		"data-ts-msg-title-playing":   m.TitlePlaying,
+		"data-ts-msg-title-paused":    m.TitlePaused,
 		"data-ts-msg-back-seconds":    m.BackSeconds,
 		"data-ts-msg-forward-seconds": m.ForwardSeconds,
 		"data-ts-msg-chapter-left":    m.ChapterLeft,
